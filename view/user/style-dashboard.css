@@ -1,0 +1,176 @@
+/* view/user/style-dashboard.css */
+
+body {
+    background-color: #1e1e1e;
+    color: #f0f0f0;
+    font-family: 'Arial', sans-serif;
+    margin: 0; /* Asegurar que no haya márgenes por defecto en el body */
+}
+
+.dashboard-container {
+    width: 95%; /* Ligeramente más ancho para aprovechar el espacio */
+    max-width: 1600px; /* Aumentamos un poco el max-width por si hay muchas tarjetas */
+    margin: 20px auto; /* Reducimos el margen superior/inferior */
+    padding: 20px;
+}
+
+.dashboard-container h1 {
+    text-align: center;
+    margin-bottom: 30px; /* Reducimos un poco el margen */
+    color: #ffffff;
+    font-size: 2.2rem; /* Ligeramente más pequeño */
+}
+
+.modules-grid {
+    display: flex;
+    overflow-x: auto;
+    gap: 25px; /* Reducimos el espacio entre tarjetas */
+    padding: 20px 10px; /* AÑADIMOS PADDING: Importante para que el hover no se corte. 20px arriba/abajo, 10px izq/der */
+    scrollbar-width: thin;
+    scrollbar-color: #555 #333;
+    /* Para navegadores Webkit como Chrome/Safari */
+    &::-webkit-scrollbar {
+        height: 8px; /* Altura de la barra de scroll horizontal */
+    }
+    &::-webkit-scrollbar-track {
+        background: #333;
+        border-radius: 4px;
+    }
+    &::-webkit-scrollbar-thumb {
+        background-color: #555;
+        border-radius: 4px;
+    }
+    &::-webkit-scrollbar-thumb:hover {
+        background-color: #777;
+    }
+}
+
+.module-card-link {
+    text-decoration: none;
+    color: inherit;
+    display: block;
+    min-width: 280px; /* Reducimos el ancho mínimo de la tarjeta */
+    max-width: 300px; /* Añadimos un ancho máximo para consistencia */
+    flex-shrink: 0; /* Evita que las tarjetas se encojan si hay muchas */
+}
+
+.module-card {
+    background-color: #2a2a2a;
+    border: 2px solid #555; /* Borde un poco más delgado */
+    border-radius: 12px; /* Bordes un poco menos redondeados */
+    overflow: hidden;
+    display: flex;
+    flex-direction: column;
+    height: 400px; /* Reducimos la altura de la tarjeta */
+    transition: transform 0.25s ease, box-shadow 0.25s ease; /* Transición más rápida */
+}
+
+.module-card:hover {
+    transform: translateY(-8px); /* Elevación un poco menor */
+    box-shadow: 0 8px 18px rgba(0, 0, 0, 0.5); /* Sombra un poco más sutil */
+}
+
+.module-image-container {
+    position: relative;
+    width: 100%;
+    height: 180px; /* Reducimos la altura de la imagen */
+}
+
+.module-image-container img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+}
+
+.lock-overlay {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background-color: rgba(0, 0, 0, 0.65); /* Un poco más oscuro el overlay */
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    color: rgba(255, 255, 255, 0.7);
+}
+
+.lock-overlay svg { /* Estilo para el SVG del candado */
+    width: 50px; /* Tamaño del candado */
+    height: 50px;
+}
+
+.module-content {
+    padding: 15px; /* Reducimos el padding interno */
+    flex-grow: 1;
+    display: flex; /* Para mejor control del contenido interno */
+    flex-direction: column;
+}
+
+.module-content h3 {
+    margin: 0 0 8px 0; /* Ajustamos márgenes */
+    color: #ffffff;
+    font-size: 1.15rem; /* Ligeramente más pequeño el título */
+}
+
+.module-content p {
+    font-size: 0.9rem; /* Texto del resumen más pequeño */
+    color: #c0c0c0; /* Color de texto un poco más claro */
+    line-height: 1.4;
+    flex-grow: 1; /* Permite que el párrafo ocupe el espacio disponible */
+    overflow: hidden; /* Para evitar que el texto largo desborde */
+    text-overflow: ellipsis; /* Añade '...' si el texto es muy largo (requiere display: -webkit-box en algunos casos) */
+    /* Para un text-overflow más robusto en múltiples líneas (opcional): */
+    /* display: -webkit-box;
+    -webkit-line-clamp: 3;
+    -webkit-box-orient: vertical; */
+}
+
+.module-footer {
+    padding: 0 15px 15px 15px; /* Ajustamos padding */
+    text-align: right;
+    margin-top: auto; /* Empuja el footer hacia abajo si el contenido es corto */
+}
+
+.status-badge {
+    display: inline-block;
+    padding: 5px 12px; /* Padding de la etiqueta de estado */
+    border-radius: 15px;
+    font-weight: bold;
+    font-size: 0.85rem; /* Tamaño de fuente de la etiqueta */
+    color: #fff;
+}
+
+/* --- ESTILOS POR ESTADO --- */
+
+.status-en-progreso {
+    border-color: #ff9800; /* Naranja */
+}
+.status-en-progreso .status-badge {
+    background-color: #ff9800;
+}
+
+.status-bloqueado {
+    border-color: #f44336; /* Rojo */
+}
+.status-bloqueado .status-badge {
+    background-color: #f44336;
+}
+.status-bloqueado .module-image-container img {
+    filter: grayscale(80%) opacity(0.7); /* Ajuste del filtro para bloqueados */
+}
+.status-bloqueado:hover {
+    transform: none;
+    cursor: not-allowed;
+}
+
+.status-correcto {
+    border-color: #4caf50; /* Verde */
+}
+.status-correcto .status-badge {
+    background-color: #4caf50;
+}
+.disabled-link {
+    cursor: not-allowed;
+    pointer-events: none; /* Evita que se pueda hacer clic */
+}

@@ -1,0 +1,182 @@
+/* view/perfil/style.css */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: 'Arial', sans-serif;
+}
+
+body {
+    /* padding-top para compensar header fijo si existe globalmente */
+    padding-top: 90px; /* Ajusta este valor a la altura de tu header */
+    background-color: #121212; /* Para que el fondo de particles.js no se vea si este falla */
+}
+
+/* Fondo interactivo */
+#particles-js {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background: linear-gradient(135deg, #1c1c1d, #7f7f7f);
+    z-index: -1; /* Detrás de todo */
+}
+
+.container-profile {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    min-height: calc(100vh - 90px); /* Altura del viewport menos el padding-top del body */
+    padding: 20px;
+}
+
+.profile-card-horizontal {
+    background-color: rgba(43, 43, 43, 0.95); /* #2b2b2b con un poco de transparencia si se quiere */
+    backdrop-filter: blur(5px); /* Efecto vidrio esmerilado sutil */
+    -webkit-backdrop-filter: blur(5px);
+    border-radius: 18px;
+    box-shadow: 0 8px 25px rgba(0, 0, 0, 0.5);
+    display: flex; /* Para disposición horizontal */
+    align-items: stretch; /* Estirar items a la misma altura */
+    width: 100%;
+    max-width: 750px; /* Más ancha */
+    overflow: hidden; /* Para que el border-radius funcione bien con la imagen */
+    border: 1px solid #444;
+}
+
+.profile-image-section {
+    flex: 0 0 220px; /* Ancho fijo para la sección de la imagen */
+    padding: 25px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    background-color: rgba(0,0,0,0.1); /* Un ligero fondo diferente */
+}
+
+.profile-image-section img#icono {
+    width: 160px; /* Tamaño de imagen ajustado */
+    height: 160px;
+    border-radius: 50%;
+    object-fit: cover;
+    border: 4px solid #555; /* Borde más prominente */
+    box-shadow: 0 2px 8px rgba(0,0,0,0.3);
+}
+
+.profile-details-section {
+    flex-grow: 1;
+    padding: 25px 30px;
+    color: #e0e0e0;
+}
+
+.profile-details-section h2#nombreCompleto {
+    font-size: 2rem; /* Más grande */
+    color: #ffffff;
+    margin-bottom: 10px;
+    font-weight: 600;
+}
+
+.profile-details-section p {
+    font-size: 1rem; /* Tamaño base de párrafo */
+    color: #c5c5c5;
+    margin-bottom: 12px;
+    display: flex;
+    align-items: center;
+}
+.profile-details-section p .fas { /* Iconos en los párrafos */
+    margin-right: 10px;
+    color: var(--color-principal, #76C7A4); /* Usar tu color principal */
+    width: 20px; /* Ancho fijo para alinear */
+    text-align: center;
+}
+
+.stats-container {
+    display: flex;
+    justify-content: space-around; /* O space-between */
+    background-color: rgba(0,0,0,0.15);
+    padding: 15px;
+    border-radius: 8px;
+    margin: 20px 0;
+}
+
+.stat-item {
+    text-align: center;
+    color: #f0f0f0;
+}
+.stat-item i.fas { /* Iconos de monedas y experiencia */
+    font-size: 1.8rem;
+    color: var(--color-principal, #76C7A4);
+    margin-bottom: 5px;
+    display: block; /* Para que el texto quede debajo */
+}
+.stat-item span { /* "Monedas:", "Experiencia:" */
+    display: block;
+    font-size: 0.85rem;
+    color: #aaa;
+    margin-bottom: 3px;
+}
+.stat-item strong { /* El valor numérico */
+    font-size: 1.3rem;
+    font-weight: bold;
+}
+
+.role-badge-profile {
+    display: inline-block;
+    background-color: #555;
+    color: #fff;
+    padding: 6px 12px;
+    border-radius: 15px;
+    font-size: 0.9rem;
+    font-weight: 500;
+    margin-bottom: 20px;
+}
+
+.button-group-profile {
+    margin-top: 20px;
+    display: flex;
+    gap: 15px; /* Espacio entre botones */
+}
+
+.btn-profile {
+    background-color: #4a4a4a;
+    color: #ffffff;
+    border: none;
+    padding: 10px 18px;
+    border-radius: 6px;
+    cursor: pointer;
+    transition: background-color 0.3s ease, transform 0.2s ease;
+    font-size: 0.95rem;
+    font-weight: 500;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+.btn-profile .fas {
+    margin-right: 8px;
+}
+
+.btn-profile.btn-edit {
+    background-color: var(--color-principal, #76C7A4);
+    color: #121212;
+}
+.btn-profile.btn-edit:hover {
+    background-color: #64b390; /* Tono más oscuro */
+    transform: translateY(-2px);
+}
+
+.btn-profile.btn-logout:hover {
+    background-color: #c82333; /* Rojo oscuro para logout */
+    transform: translateY(-2px);
+}
+
+.profile-error-message {
+    color: #f44336;
+    background-color: rgba(43, 43, 43, 0.9);
+    padding: 20px;
+    border: 1px solid #f44336;
+    border-radius: 8px;
+    text-align: center;
+    font-size: 1.1rem;
+    max-width: 500px;
+}

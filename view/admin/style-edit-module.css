@@ -1,0 +1,202 @@
+/* view/admin/style-edit-module.css */
+body {
+    padding-top: 5%;
+}
+
+.admin-container-edit {
+    width: 90%;
+    max-width: 900px;
+    margin: 20px auto; 
+    padding: 20px;
+    background-color: #2c2c2c; 
+    border-radius: 8px;
+}
+
+.form-container-edit, .problems-list-container {
+    background-color: #3a3a3a;
+    padding: 25px;
+    border-radius: 8px;
+    margin-bottom: 30px;
+    box-shadow: 0 4px 10px rgba(0,0,0,0.2);
+}
+
+.form-container-edit h2, .problems-list-container h2 {
+    color: #ffffff;
+    margin-top: 0; 
+    margin-bottom: 20px;
+    padding-bottom: 10px;
+    border-bottom: 1px solid #555;
+    font-size: 1.5rem;
+}
+
+.form-group {
+    margin-bottom: 18px;
+}
+
+.form-group label {
+    display: block;
+    color: #e0e0e0;
+    margin-bottom: 6px;
+    font-weight: 500;
+}
+
+.form-container-edit input[type="text"],
+.form-container-edit input[type="number"],
+.form-container-edit input[type="file"],
+.form-container-edit textarea {
+    width: 100%;
+    padding: 10px 12px;
+    background-color: #262626;
+    border: 1px solid #555;
+    border-radius: 5px;
+    color: #ffffff;
+    font-size: 1rem;
+}
+
+.form-container-edit input[type="file"] {
+    padding: 8px 10px;
+}
+
+.form-container-edit textarea {
+    min-height: 100px;
+    resize: vertical;
+}
+
+.form-container-edit input:focus,
+.form-container-edit textarea:focus {
+    outline: none;
+    border-color: var(--color-principal, #76C7A4);
+    box-shadow: 0 0 0 2px rgba(118, 199, 164, 0.3); 
+}
+
+.current-image-info {
+    font-size: 0.9rem;
+    color: #ccc;
+    margin-top: 8px;
+}
+.current-thumbnail {
+    max-width: 100px;
+    max-height: 70px;
+    border-radius: 4px;
+    vertical-align: middle;
+    margin-left: 10px;
+    border: 1px solid #555;
+}
+
+.btn-submit-edit {
+    background-color: var(--color-principal, #76C7A4);
+    color: #121212;
+    padding: 12px 20px;
+    border: none;
+    border-radius: 5px;
+    font-size: 1rem;
+    font-weight: bold;
+    cursor: pointer;
+    transition: background-color 0.3s ease;
+    display: block;
+    width: 100%;
+    margin-top: 10px;
+}
+
+.btn-submit-edit:hover {
+    background-color: #64b390; 
+}
+
+.response-message {
+    margin-top: 15px;
+    padding: 10px;
+    border-radius: 5px;
+    font-weight: 500;
+    display: none; 
+}
+.response-message.success {
+    background-color: #4CAF50; color: white; display: block;
+}
+.response-message.error {
+    background-color: #f44336; color: white; display: block;
+}
+
+/* Lista de Problemas */
+.btn-add-problem {
+    display: inline-block;
+    background-color: #5cb85c; 
+    color: white;
+    padding: 10px 15px;
+    text-decoration: none;
+    border-radius: 5px;
+    margin-bottom: 20px;
+    font-size: 0.95rem;
+    transition: background-color 0.2s ease;
+}
+.btn-add-problem:hover {
+    background-color: #4cae4c;
+}
+.btn-add-problem .fas {
+    margin-right: 8px;
+}
+
+#problemsList {
+    list-style: none;
+    padding: 0;
+}
+
+#problemsList li {
+    background-color: #2c2c2c;
+    padding: 12px 15px;
+    border-radius: 5px;
+    margin-bottom: 10px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center; /* Centra verticalmente los items */
+    border: 1px solid #444;
+    gap: 15px; /* Añade un espacio entre el texto y los botones */
+}
+
+.problem-text {
+    color: #e0e0e0;
+    flex-grow: 1; /* Permite que el texto crezca */
+    /* word-break: break-word; ya estaba, es bueno */
+    /* Añadimos un ancho máximo para el texto para evitar que empuje demasiado si es muy largo.
+       Esto es opcional y se puede ajustar. */
+    /* max-width: calc(100% - 200px); Asumiendo que los botones ocupan aprox. 200px */
+     min-width: 0; /* Importante para que flex-grow funcione bien con text-overflow */
+}
+
+.problem-actions {
+    display: flex; /* Hace que los botones internos estén en línea */
+    flex-direction: row; /* Asegura que los botones estén uno al lado del otro */
+    flex-shrink: 0; /* Evita que este contenedor se encoja */
+    gap: 8px; /* Espacio entre los botones Editar y Eliminar */
+}
+
+.problem-actions button {
+    background-color: #4a4a4a;
+    color: white;
+    border: none;
+    padding: 8px 12px;
+    border-radius: 4px;
+    cursor: pointer;
+    /* margin-left: 8px; Eliminado, ahora usamos gap en el contenedor .problem-actions */
+    font-size: 0.85rem;
+    transition: background-color 0.2s ease;
+    white-space: nowrap; /* Evita que el texto del botón se divida en múltiples líneas */
+}
+.problem-actions button .fas {
+    margin-right: 5px;
+}
+
+.problem-actions .btn-edit-problem:hover {
+    background-color: #007bff; 
+}
+.problem-actions .btn-delete-problem:hover {
+    background-color: #dc3545; 
+}
+
+.error-message { 
+    color: #f44336;
+    background-color: rgba(244, 67, 54, 0.1);
+    padding: 15px;
+    border: 1px solid #f44336;
+    border-radius: 5px;
+    text-align: center;
+}

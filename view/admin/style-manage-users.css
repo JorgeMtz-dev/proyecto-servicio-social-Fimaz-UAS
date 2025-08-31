@@ -1,0 +1,173 @@
+/* view/admin/style-manage-users.css */
+
+.manage-users-container {
+    padding: 20px;
+    /* Si esta página se carga dentro del .main-content del dashboard de admin,
+       el padding-top global ya está manejado por .main-wrapper en view/admin/style.css.
+       Si se carga de forma independiente, necesitaría su propio padding-top aquí. */
+}
+
+.manage-users-container h2 {
+    text-align: center;
+    color: #ffffff;
+    margin-bottom: 30px;
+    font-size: 1.8rem;
+}
+.manage-users-container h2 .fas {
+    margin-right: 10px;
+    color: var(--color-principal, #76C7A4);
+}
+
+.no-users-message {
+    text-align: center;
+    color: #aaa;
+    font-size: 1.1rem;
+    padding: 20px;
+}
+
+.user-cards-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(320px, 1fr));
+    gap: 25px;
+}
+
+.user-progress-card {
+    background-color: #232323;
+    border-radius: 8px;
+    padding: 20px;
+    box-shadow: 0 4px 8px rgba(0,0,0,0.2);
+    display: flex;
+    flex-direction: column;
+    transition: transform 0.2s ease-in-out, box-shadow 0.2s ease-in-out;
+}
+
+.user-progress-card:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 6px 12px rgba(0,0,0,0.3);
+}
+
+.user-info {
+    display: flex;
+    align-items: center;
+    margin-bottom: 20px;
+    padding-bottom: 15px;
+    border-bottom: 1px solid #4f4f4f;
+}
+
+.user-icon-admin {
+    width: 60px;
+    height: 60px;
+    border-radius: 50%;
+    object-fit: cover;
+    margin-right: 15px;
+    border: 2px solid #5f5f5f;
+}
+
+.user-details {
+    flex-grow: 1;
+}
+
+.user-fullname {
+    font-size: 1.2rem;
+    color: #ffffff;
+    margin: 0 0 3px 0;
+    font-weight: 600;
+}
+
+.user-username {
+    font-size: 0.9rem;
+    color: #b0b0b0;
+    margin: 0;
+}
+
+.completed-count {
+    background-color: var(--color-principal, #76C7A4);
+    color: #121212;
+    font-size: 0.9rem;
+    font-weight: bold;
+    padding: 6px 10px;
+    border-radius: 15px;
+    white-space: nowrap;
+}
+.completed-count .fas {
+    margin-right: 5px;
+}
+
+.user-progress-card h4 {
+    font-size: 1rem;
+    color: #e0e0e0;
+    margin-top: 0;
+    margin-bottom: 10px;
+}
+
+.no-modules-completed {
+    font-style: italic;
+    color: #999;
+    font-size: 0.9rem;
+}
+
+.completed-modules-list {
+    list-style: none;
+    padding: 0;
+    margin: 0;
+    max-height: 150px; /* Limitar altura y permitir scroll si hay muchos */
+    overflow-y: auto;
+    scrollbar-width: thin;
+    scrollbar-color: #555 #333;
+}
+/* Para navegadores Webkit como Chrome/Safari */
+.completed-modules-list::-webkit-scrollbar {
+    width: 6px;
+}
+.completed-modules-list::-webkit-scrollbar-track {
+    background: #333;
+    border-radius: 3px;
+}
+.completed-modules-list::-webkit-scrollbar-thumb {
+    background-color: #555;
+    border-radius: 3px;
+}
+
+
+.completed-module-item {
+    background-color: #2c2c2c;
+    color: #c0c0c0;
+    padding: 8px 12px;
+    border-radius: 4px;
+    margin-bottom: 6px;
+    font-size: 0.85rem;
+    display: flex;
+    align-items: center;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+}
+.completed-module-item .fas {
+    margin-right: 8px;
+    color: var(--color-principal, #76C7A4);
+    font-size: 0.9em;
+}
+
+/* Opcional: Estilos para botones de acción futuros */
+/*
+.user-actions {
+    margin-top: auto; 
+    padding-top: 15px;
+    border-top: 1px solid #4f4f4f;
+    display: flex;
+    justify-content: flex-end;
+    gap: 10px;
+}
+.user-actions button {
+    background-color: #555;
+    color: white;
+    border: none;
+    padding: 8px 12px;
+    border-radius: 4px;
+    cursor: pointer;
+    font-size: 0.85rem;
+}
+.user-actions button:hover {
+    background-color: #666;
+}
+*/

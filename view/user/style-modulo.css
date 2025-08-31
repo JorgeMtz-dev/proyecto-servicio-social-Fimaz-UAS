@@ -1,0 +1,201 @@
+/* view/user/style-modulo.css */
+body {
+    background-color: #1e1e1e;
+    color: #f0f0f0;
+    font-family: 'Arial', sans-serif;
+    margin: 0;
+    padding-top: 90px; 
+}
+
+.module-container {
+    width: 90%;
+    max-width: 800px;
+    margin: 20px auto;
+    padding: 20px;
+    background-color: #2a2a2a;
+    border-radius: 10px;
+    box-shadow: 0 5px 15px rgba(0,0,0,0.3);
+}
+
+.module-header {
+    text-align: center;
+    margin-bottom: 30px;
+    padding-bottom: 20px;
+    border-bottom: 1px solid #444;
+}
+
+.module-header h1 {
+    font-size: 2rem;
+    color: #ff9800; /* Naranja */
+    margin-bottom: 10px;
+}
+
+.module-header p {
+    font-size: 1rem;
+    color: #ccc;
+}
+
+.questions-area {
+    margin-bottom: 30px;
+}
+
+#questions-list {
+    display: flex;
+    flex-direction: column;
+    gap: 20px; 
+}
+
+.question-card {
+    background-color: #333;
+    padding: 20px;
+    border-radius: 8px;
+    border-left: 5px solid #ff9800; 
+}
+
+.question-card p.question-text {
+    font-size: 1.1rem;
+    font-weight: bold;
+    margin-bottom: 15px;
+    color: #fff;
+}
+
+.question-card .options-list {
+    list-style: none;
+    padding: 0;
+    margin: 0;
+}
+
+.question-card .options-list li {
+    margin-bottom: 10px;
+}
+
+.question-card .options-list input[type="radio"] {
+    display: none; 
+}
+
+.question-card .options-list label {
+    display: block;
+    background-color: #444;
+    padding: 12px 15px;
+    border-radius: 5px;
+    cursor: pointer;
+    transition: background-color 0.2s ease, color 0.2s ease, border-color 0.2s ease;
+    color: #eee;
+    border: 2px solid transparent;
+}
+
+.question-card .options-list label:hover {
+    background-color: #555;
+}
+
+.question-card .options-list input[type="radio"]:checked + label {
+    background-color: #ff9800;
+    color: #1e1e1e;
+    font-weight: bold;
+    border-color: #e68a00;
+}
+
+/* --- ESTILOS PARA REVISIÓN DE RESPUESTAS --- */
+/* Estilo para la opción INCORRECTA seleccionada por el usuario */
+.question-card .options-list li.incorrect-selection label {
+    background-color: #c9302c; /* Rojo oscuro */
+    color: white;
+    border-color: #ac2925;
+}
+
+/* Estilo para la opción CORRECTA seleccionada por el usuario */
+.question-card .options-list li.correct-selection label {
+    background-color: #4CAF50; /* Verde */
+    color: white;
+    border-color: #388E3C;
+}
+
+/* Estilos para el modo de solo lectura (módulo ya completado) */
+.question-card.readonly .options-list label {
+    cursor: default;
+    background-color: #3a3a3a;
+    color: #aaa;
+}
+
+.question-card.readonly .options-list label:hover {
+    background-color: #3a3a3a; 
+}
+
+/* Resalta la respuesta correcta real en modo de solo lectura */
+.question-card.readonly .options-list li.correct-answer label {
+    background-color: #4CAF50 !important;
+    color: #fff !important;
+    font-weight: bold;
+    border-color: #388E3C !important;
+}
+
+.question-card .explanation {
+    background-color: #252525;
+    padding: 10px 15px;
+    margin-top: 15px;
+    border-radius: 5px;
+    font-size: 0.9rem;
+    color: #ddd;
+    border-left: 3px solid var(--color-principal, #76C7A4);
+}
+/* --- FIN DE ESTILOS PARA REVISIÓN --- */
+
+.pagination-controls {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-top: 25px;
+    padding-top: 15px;
+    border-top: 1px solid #444;
+}
+
+.btn-pagination, .btn-submit-module {
+    background-color: #ff9800;
+    color: #1e1e1e;
+    border: none;
+    padding: 10px 20px;
+    border-radius: 5px;
+    cursor: pointer;
+    font-weight: bold;
+    transition: background-color 0.2s ease;
+}
+
+.btn-pagination:hover, .btn-submit-module:hover {
+    background-color: #e68a00;
+}
+
+.btn-pagination:disabled {
+    background-color: #555;
+    color: #888;
+    cursor: not-allowed;
+}
+
+#page-info {
+    font-size: 0.9rem;
+    color: #ccc;
+}
+
+.module-actions {
+    text-align: center;
+    margin-top: 20px;
+}
+
+.feedback-message {
+    margin-top: 15px;
+    padding: 10px;
+    border-radius: 5px;
+    text-align: center;
+    font-weight: bold;
+}
+.feedback-message.success {
+    background-color: #4CAF50; /* Verde */
+    color: white;
+}
+.feedback-message.error {
+    background-color: #f44336; /* Rojo */
+    color: white;
+}
+.feedback-message.info {
+    background-color: #2196F3; /* Azul para info */
+    color: white;
+}

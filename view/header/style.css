@@ -1,0 +1,106 @@
+/* view/header/style.css */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+/* Variables de color */
+:root {
+    --color-principal: #76C7A4;  /* Color resaltado para la sección activa */
+    --color-texto: #ffffff;      /* Color normal */
+    --color-hover: #dddddd;      /* Color al pasar el cursor */
+    --transition-time: 0.3s;
+}
+
+/* Estilos generales */
+body {
+    font-family: Arial, sans-serif;
+    background-color: #121212;
+    /* El padding-top se aplicará en los CSS específicos de cada página 
+       para compensar la altura del header fijo */
+}
+
+/* Header */
+.header {
+    width: 100%;
+    padding: 15px 30px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    background: #222; /* Un fondo sólido es importante para un header fijo */
+    position: fixed; /* Fija el header en la parte superior */
+    top: 0;
+    left: 0;
+    z-index: 1000; /* Asegura que el header esté por encima de otros contenidos */
+    box-shadow: 0 2px 5px rgba(0,0,0,0.2); /* Opcional: añade una sombra sutil */
+}
+
+/* Logo y nombre */
+.logo {
+    display: flex;
+    align-items: center;
+}
+
+.logo img {
+    width: 50px;  /* Altura de la imagen del logo */
+    height: 50px;
+    margin-right: 10px;
+}
+
+.app-name {
+    font-size: 22px;
+    font-weight: bold;
+    color: var(--color-texto);
+}
+
+/* Navegación */
+.nav ul {
+    list-style: none;
+    display: flex;
+    gap: 20px;
+}
+
+.nav ul li {
+    display: inline;
+}
+
+/* Estilos generales de los enlaces */
+.nav ul li a {
+    text-decoration: none;
+    font-size: 18px;
+    padding: 10px 15px;
+    border-radius: 5px;
+    color: var(--color-texto);
+    transition: all var(--transition-time) ease-in-out;
+}
+
+/* Efecto al pasar el cursor */
+.nav ul li a:hover {
+    color: var(--color-hover);
+    background-color: #333; /* Opcional: un ligero fondo al pasar el cursor */
+}
+
+/* Estilos para la sección activa */
+.nav ul li a.active {
+    color: var(--color-principal);
+    font-size: 20px; /* Ajustado para consistencia, el scale ya lo hace más grande */
+    font-weight: bold;
+    transform: scale(1.05); /* Ligero zoom para el activo */
+}
+
+/* Animación de transición (opcional, puede quitarse si causa problemas de rendimiento) */
+@keyframes fadeInText {
+    from {
+        opacity: 0;
+        transform: translateY(-5px); /* Sutil movimiento hacia arriba */
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+.nav ul li a {
+    animation: fadeInText 0.5s ease-in-out forwards; /* 'forwards' mantiene el estado final */
+}

@@ -1,0 +1,258 @@
+/* view/ranking/style-ranking.css */
+body {
+    background-color: #1e1e1e;
+    color: #f0f0f0;
+    font-family: 'Arial', sans-serif;
+    margin: 0;
+    padding-top: 90px; /* Asumiendo header fijo de ~80-90px */
+}
+
+.ranking-container {
+    width: 90%;
+    max-width: 1000px;
+    margin: 30px auto;
+    padding: 25px;
+    background-color: #2a2a2a;
+    border-radius: 12px;
+    box-shadow: 0 8px 25px rgba(0,0,0,0.4);
+    text-align: center;
+}
+
+.ranking-container h1 {
+    font-size: 2.8rem;
+    color: #ffc107; /* Dorado para el título */
+    margin-bottom: 10px;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+}
+
+.ranking-container h1 .fa-trophy {
+    margin: 0 15px;
+    color: #ffc107;
+}
+
+.ranking-subtitle {
+    font-size: 1.1rem;
+    color: #ccc;
+    margin-bottom: 40px;
+}
+
+.no-data-message {
+    font-size: 1.2rem;
+    color: #aaa;
+    padding: 40px 0;
+}
+
+/* Contenedor del Top 3 */
+.top-players-container {
+    display: flex;
+    justify-content: space-around;
+    align-items: flex-end; /* Alinea las tarjetas por la base */
+    margin-bottom: 50px;
+    gap: 20px;
+    flex-wrap: wrap; /* Para móviles */
+}
+
+.player-card {
+    background-color: #333;
+    border-radius: 10px;
+    padding: 25px 20px;
+    width: calc(33.333% - 20px); /* Ajusta según el gap */
+    min-width: 260px; /* Para que no se encojan demasiado */
+    box-shadow: 0 5px 15px rgba(0,0,0,0.3);
+    position: relative;
+    transition: transform 0.3s ease, box-shadow 0.3s ease;
+    border-bottom: 5px solid transparent; /* Borde para acentos de color */
+}
+
+.player-card:hover {
+    transform: translateY(-10px);
+    box-shadow: 0 10px 25px rgba(0,0,0,0.5);
+}
+
+.player-card.top-1 {
+    transform: scale(1.1) translateY(-10px); /* Destacar el #1 */
+    background-color: #3a3a3a;
+    border-color: #ffc107; /* Dorado */
+    z-index: 3;
+}
+.player-card.top-1:hover {
+    transform: scale(1.15) translateY(-15px);
+}
+
+.player-card.top-2 {
+    transform: scale(1.05);
+    border-color: #c0c0c0; /* Plata */
+    z-index: 2;
+}
+.player-card.top-2:hover {
+    transform: scale(1.1) translateY(-10px);
+}
+
+.player-card.top-3 {
+    border-color: #cd7f32; /* Bronce */
+    z-index: 1;
+}
+.player-card.top-3:hover {
+    transform: scale(1.05) translateY(-10px);
+}
+
+
+.player-rank-badge {
+    position: absolute;
+    top: -20px;
+    left: 50%;
+    transform: translateX(-50%);
+    background-color: #222;
+    color: #fff;
+    padding: 8px 15px;
+    border-radius: 20px;
+    font-size: 1.2rem;
+    font-weight: bold;
+    box-shadow: 0 2px 5px rgba(0,0,0,0.2);
+    display: flex;
+    align-items: center;
+    gap: 8px;
+}
+.player-rank-badge.rank-1 { background-color: #ffc107; color: #333; }
+.player-rank-badge.rank-2 { background-color: #c0c0c0; color: #333; }
+.player-rank-badge.rank-3 { background-color: #cd7f32; color: #fff; }
+
+.player-icon {
+    width: 100px;
+    height: 100px;
+    border-radius: 50%;
+    border: 4px solid #444;
+    object-fit: cover;
+    margin-bottom: 15px;
+}
+.player-card.top-1 .player-icon { border-color: #ffc107; }
+.player-card.top-2 .player-icon { border-color: #c0c0c0; }
+.player-card.top-3 .player-icon { border-color: #cd7f32; }
+
+.player-name {
+    font-size: 1.4rem;
+    color: #fff;
+    margin-bottom: 8px;
+    font-weight: 600;
+}
+
+.player-score, .player-coins {
+    font-size: 1rem;
+    color: #bbb;
+    margin-bottom: 5px;
+}
+.player-score .fa-star { color: #ffeb3b; } /* Amarillo para estrella de EXP */
+.player-coins .fa-coins { color: #ffd700; } /* Dorado para monedas */
+
+/* Lista para el resto de jugadores */
+.other-players-container {
+    margin-top: 40px;
+    text-align: left;
+}
+.other-players-container h2 {
+    font-size: 1.8rem;
+    color: #e0e0e0;
+    margin-bottom: 20px;
+    text-align: center;
+    border-bottom: 2px solid #444;
+    padding-bottom: 10px;
+}
+
+.ranking-list {
+    list-style: none;
+    padding: 0;
+}
+
+.player-list-item {
+    display: flex;
+    align-items: center;
+    background-color: #333;
+    padding: 12px 20px;
+    border-radius: 8px;
+    margin-bottom: 10px;
+    transition: background-color 0.2s ease;
+}
+.player-list-item:hover {
+    background-color: #3f3f3f;
+}
+
+.player-rank-list {
+    font-size: 1.1rem;
+    font-weight: bold;
+    color: #aaa;
+    margin-right: 15px;
+    min-width: 30px; /* Para alinear números */
+}
+
+.player-icon-list {
+    width: 45px;
+    height: 45px;
+    border-radius: 50%;
+    border: 2px solid #555;
+    object-fit: cover;
+    margin-right: 15px;
+}
+
+.player-name-list {
+    font-size: 1.1rem;
+    color: #ddd;
+    flex-grow: 1; /* Para empujar el score a la derecha */
+}
+
+.player-score-list {
+    font-size: 1rem;
+    color: #ffc107;
+    font-weight: 500;
+    display: flex;
+    align-items: center;
+}
+.player-score-list .score-icon {
+    margin-left: 5px;
+    color: #ffeb3b;
+}
+
+/* Responsive adjustments */
+@media (max-width: 992px) {
+    .player-card {
+        width: calc(50% - 15px); /* 2 por fila */
+        margin-bottom: 30px;
+    }
+    .player-card.top-1 {
+        width: calc(50% - 15px); /* Mantener consistencia */
+    }
+}
+
+@media (max-width: 600px) {
+    .ranking-container h1 {
+        font-size: 2rem;
+    }
+    .top-players-container {
+        flex-direction: column;
+        align-items: center;
+    }
+    .player-card, .player-card.top-1 {
+        width: 80%;
+        max-width: 300px;
+        margin-bottom: 40px; /* Más espacio vertical */
+        transform: scale(1); /* Resetear scale para apilamiento */
+    }
+     .player-card.top-1 {
+        transform: scale(1.05) translateY(-5px); 
+    }
+    .player-card.top-2 {
+        transform: scale(1);
+    }
+     .player-card:hover, .player-card.top-1:hover, .player-card.top-2:hover {
+        transform: translateY(-5px);
+    }
+    .player-list-item {
+        padding: 10px 15px;
+    }
+    .player-name-list {
+        font-size: 1rem;
+    }
+    .player-score-list {
+        font-size: 0.9rem;
+    }
+}

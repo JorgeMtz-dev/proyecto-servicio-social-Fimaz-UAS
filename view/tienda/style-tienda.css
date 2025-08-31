@@ -1,0 +1,171 @@
+/* view/tienda/style-tienda.css */
+body {
+    background-color: #1e1e1e;
+    color: #f0f0f0;
+    font-family: 'Arial', sans-serif;
+    margin: 0;
+    padding-top: 90px; /* Ajustar según altura del header fijo */
+}
+
+.user-shop-container {
+    width: 90%;
+    max-width: 1200px;
+    margin: 20px auto;
+    padding: 20px;
+}
+
+.shop-header {
+    text-align: center;
+    margin-bottom: 30px;
+    padding-bottom: 20px;
+    border-bottom: 2px solid #444;
+}
+
+.shop-header h1 {
+    font-size: 2.5rem;
+    color: var(--color-principal, #76C7A4);
+    margin-bottom: 10px;
+}
+.shop-header h1 .fas {
+    margin-right: 10px;
+}
+
+.user-coins-display {
+    font-size: 1.3rem;
+    color: #ffd700; /* Dorado para las monedas */
+    background-color: rgba(0,0,0,0.2);
+    padding: 10px 15px;
+    border-radius: 20px;
+    display: inline-block;
+    border: 1px solid #555;
+}
+.user-coins-display .fas {
+    margin-right: 8px;
+}
+#userCoinsBalance {
+    font-weight: bold;
+}
+
+.shop-items-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(180px, 1fr));
+    gap: 25px;
+    padding: 10px 0;
+}
+
+.shop-item-card {
+    background-color: #2a2a2a;
+    border-radius: 8px;
+    padding: 15px;
+    text-align: center;
+    box-shadow: 0 3px 8px rgba(0,0,0,0.3);
+    border: 1px solid #444;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    transition: transform 0.2s ease, box-shadow 0.2s ease;
+}
+.shop-item-card:hover:not(.locked):not(.owned) {
+    transform: translateY(-5px);
+    box-shadow: 0 6px 12px rgba(0,0,0,0.4);
+}
+
+.shop-item-card img {
+    width: 100%;
+    max-width: 120px; /* Tamaño máximo de la imagen del ítem */
+    height: 120px;
+    object-fit: contain; /* 'contain' para verla completa, 'cover' para rellenar */
+    border-radius: 6px;
+    margin: 0 auto 10px auto;
+    background-color: #1e1e1e; /* Fondo para imágenes con transparencia */
+}
+
+.item-name-shop { /* Si decides mostrar nombres de ítems */
+    font-size: 0.95rem;
+    color: #e0e0e0;
+    margin-bottom: 8px;
+    min-height: 30px; /* Para alinear tarjetas con nombres de diferente longitud */
+}
+
+.item-cost-shop {
+    font-size: 1rem;
+    color: #ffd700;
+    font-weight: bold;
+    margin-bottom: 12px;
+}
+.item-cost-shop .fas {
+    margin-right: 5px;
+}
+
+.btn-buy-item {
+    background-color: var(--color-principal, #76C7A4);
+    color: #121212;
+    border: none;
+    padding: 10px 15px;
+    border-radius: 5px;
+    cursor: pointer;
+    font-weight: bold;
+    font-size: 0.9rem;
+    width: 100%;
+    transition: background-color 0.2s ease;
+}
+.btn-buy-item .fas {
+    margin-right: 6px;
+}
+.btn-buy-item:hover {
+    background-color: #64b390;
+}
+.btn-buy-item:disabled, .shop-item-card.locked .btn-buy-item {
+    background-color: #555;
+    color: #888;
+    cursor: not-allowed;
+}
+
+.shop-item-card.locked {
+    opacity: 0.6;
+    border-color: #f44336; /* Borde rojo para bloqueados */
+}
+.shop-item-card.locked img {
+    filter: grayscale(80%);
+}
+.shop-item-card.locked .item-cost-shop {
+    color: #aaa;
+}
+
+.shop-item-card.owned { /* Estilo si decides mostrar los ya comprados (no solicitado) */
+    opacity: 0.5;
+    border-color: #4CAF50; /* Verde para los ya comprados */
+}
+.shop-item-card.owned .btn-buy-item {
+    background-color: #4CAF50;
+    color: white;
+    cursor: default;
+    content: "Adquirido"; /* No funciona directamente en button, se haría con JS */
+}
+
+
+.shop-loading-message {
+    grid-column: 1 / -1; /* Ocupa todas las columnas */
+    text-align: center;
+    color: #aaa;
+    padding: 20px;
+    font-size: 1.1rem;
+}
+
+.shop-response-message {
+    margin-top: 20px;
+    padding: 12px;
+    border-radius: 5px;
+    text-align: center;
+    font-weight: 500;
+    display: none; /* Oculto por defecto */
+}
+.shop-response-message.success {
+    background-color: #4CAF50; color: white; display: block;
+}
+.shop-response-message.error {
+    background-color: #f44336; color: white; display: block;
+}
+.shop-response-message.info {
+    background-color: #2196F3; color: white; display: block;
+}
